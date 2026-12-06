@@ -18,3 +18,7 @@ In `index.html`, the `EDIT THESE` block has the phone number. All other text is 
 
 ## Hosting
 Settings → Pages → Deploy from branch → `main` / root.
+
+## Logos
+- `assets/logo.png` — website version ("Hecho a mano" badge)
+- `assets/logo-with-phone.png` — print version with 650-274-2191 (flyers, stickers, boxes)
