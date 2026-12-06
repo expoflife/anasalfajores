@@ -139,6 +139,9 @@ footer{background:var(--cocoa-2);color:var(--sand);text-align:center;padding:50p
 footer img{width:110px;margin:0 auto 12px}
 footer .script{font-size:1.7rem;color:var(--gold)}
 footer a.ph{display:inline-block;font-family:Fraunces;font-size:1.4rem;color:#fff;text-decoration:none;margin:8px 0 14px}
+footer .qr{display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;margin:22px auto 4px;background:#fff;padding:14px 14px 10px;border-radius:16px;box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+footer .qr img{width:150px;height:150px;margin:0;image-rendering:pixelated}
+footer .qr span{font-family:"Josefin Sans";font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cocoa)}
 footer small{display:block;opacity:.6;font-size:.8rem;margin-top:10px}
 
 /* sticky mobile order bar */
@@ -276,6 +279,7 @@ footer small{display:block;opacity:.6;font-size:.8rem;margin-top:10px}
   <div class="script">Ana's Alfajores</div>
   <a class="ph tel-link phone-text" href="#"></a>
   <div class="caps" data-i="footTag">Receta familiar peruana</div>
+  <div class="qr"><img src="assets/qr.svg" alt="QR code for expoflife.github.io/anasalfajores"><span data-i="qr">Escanea para compartir</span></div>
   <small>© <span id="yr"></span> Ana's Alfajores</small>
 </footer>
 
@@ -336,6 +340,7 @@ const T = {
   fNotesPh:{es:"Ej.: caja de regalo, recoger en la tarde…",en:"E.g. gift box, afternoon pickup…"},
   fSend:{es:"Enviar mensaje",en:"Send text"},
   fNote:{es:"Se abrirá tu app de mensajes. ¡No se envía nada hasta que tú lo envíes!",en:"Opens your messages app. Nothing sends until you hit send!"},
+  qr:{es:"Escanea para compartir",en:"Scan to share"},
   footTag:{es:"Receta familiar peruana",en:"Peruvian family recipe"},
   occs:{es:["Fiestas navideñas","Cumpleaños","Regalo","Boda / baby shower","Evento comunitario","Otro"],
         en:["Holidays","Birthday","Gift","Wedding / baby shower","Community event","Other"]},
