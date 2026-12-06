@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel de Ana — Ana's Alfajores</title>
+<meta name="theme-color" content="#4a2416">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta name="apple-mobile-web-app-title" content="Panel de Ana">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--cocoa:#4a2416;--cocoa-2:#2e160d;--terracotta:#b4613d;--cream:#f8eedf;--paper:#fdf7ee;--sand:#ecd9bf;--burgundy:#7a1c22;--gold:#d4a64a;--ink:#3a2218;--muted:#7d6253;--green:#2f7a4a;
+  --weave:repeating-linear-gradient(90deg,#9e1f25 0 18px,#d4572a 18px 26px,#f1b33c 26px 30px,#2f5d8a 30px 36px,#9e1f25 36px 50px,#e8d3a8 50px 54px,#5b2a6e 54px 62px,#d4572a 62px 74px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+header{background:var(--cocoa);color:var(--cream);padding:calc(env(safe-area-inset-top) + 14px) 18px 14px;position:sticky;top:0;z-index:20}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:var(--weave)}
+.hd{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.hd img{width:44px;height:44px;object-fit:contain}
+.hd h1{font-family:"Dancing Script";font-size:1.7rem;line-height:1;flex:1}
+.hd h1 small{display:block;font-family:"Nunito Sans";font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:4px}
+.lang{display:flex;border:1.5px solid var(--cream);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--cream);padding:6px 10px;font-weight:800;font-size:.75rem;cursor:pointer}
+.lang button.on{background:var(--cream);color:var(--cocoa)}
+main{max-width:640px;margin:0 auto;padding:28px 16px}
+.card{background:#fff;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px -18px rgba(74,36,22,.45);border:1px solid var(--sand)}
+h2{font-family:Fraunces;font-size:1.35rem;color:var(--cocoa);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+label{display:block;font-weight:700;font-size:.9rem;color:var(--cocoa);margin-bottom:12px}
+label .opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=password],textarea{width:100%;margin-top:5px;padding:13px 14px;border:1.5px solid var(--sand);border-radius:12px;background:var(--paper);font:inherit;font-size:17px;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--terracotta);background:#fff}
+textarea{min-height:70px;resize:vertical}
+.price-in{position:relative}
+.price-in::before{content:"$";position:absolute;left:14px;top:50%;transform:translateY(-35%);font-weight:800;color:var(--burgundy)}
+.price-in input{padding-left:28px;font-weight:800;color:var(--burgundy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--burgundy);background:var(--burgundy);color:#fff;font:inherit;font-weight:800;font-size:1rem;padding:14px 20px;border-radius:14px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:#fff;color:var(--burgundy)}
+.btn.ghost{background:none;border-color:var(--sand);color:var(--muted);font-weight:700}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5}
+/* switch */
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;color:var(--cocoa);margin-bottom:12px;cursor:pointer}
+.sw input{display:none}
+.sw i{flex:none;width:52px;height:30px;border-radius:99px;background:var(--sand);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw input:checked + i{background:var(--green)}
+.sw input:checked + i::after{transform:translateX(22px)}
+.sw.red input:checked + i{background:var(--burgundy)}
+/* items */
+.item{border:1.5px solid var(--sand);border-radius:16px;padding:16px;margin-bottom:12px;background:var(--paper);position:relative}
+.item.out{background:#f6ecec;border-color:#e3c3c3}
+.item .top{display:grid;grid-template-columns:1fr 120px;gap:10px}
+.item .tools{display:flex;gap:6px;margin-top:4px;align-items:center}
+.item .tools button{background:#fff;border:1.5px solid var(--sand);border-radius:10px;width:42px;height:40px;font-size:1.05rem;cursor:pointer;color:var(--cocoa)}
+.item .tools .del{margin-left:auto;color:var(--burgundy)}
+.item .num{position:absolute;top:-10px;left:14px;background:var(--cocoa);color:var(--cream);font-weight:800;font-size:.75rem;border-radius:99px;padding:2px 10px}
+details{margin-top:4px}
+summary{cursor:pointer;color:var(--terracotta);font-weight:700;font-size:.9rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--cream);border:1.5px dashed var(--terracotta);color:var(--terracotta);border-radius:99px;padding:8px 14px;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:18px;border:2px dashed var(--sand);border-radius:14px;margin-bottom:12px}
+/* save bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(46,22,13,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .status{flex:1;color:var(--sand);font-size:.88rem;line-height:1.3}
+.bar .status b{color:#fff}
+.bar .btn{background:var(--gold);border-color:var(--gold);color:var(--cocoa-2)}
+.bar.dirty .status b{color:var(--gold)}
+/* toast */
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 86px);transform:translate(-50%,-20px);opacity:0;z-index:40;background:var(--green);color:#fff;font-weight:800;padding:14px 20px;border-radius:14px;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);transition:all .3s;max-width:90vw;text-align:center}
+.toast.err{background:var(--burgundy)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* setup */
+#setup .steps{padding-left:20px;color:var(--muted);font-size:.95rem;margin:10px 0 16px}
+#setup .steps li{margin-bottom:6px}
+.links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.links a,.links button{color:var(--muted);font-size:.88rem;background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit;font-size:.88rem}
+.hidden{display:none!important}
+.spinner{width:22px;height:22px;border:3px solid rgba(255,255,255,.3);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading{text-align:center;padding:40px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header><div class="hd">
+  <img src="assets/icon.png" alt="">
+  <h1>Ana's Alfajores<small data-i="panel">Panel de Ana</small></h1>
+  <div class="lang"><button data-set="es">ES</button><button data-set="en">EN</button></div>
+</div></header>
+
+<main>
+  <!-- SETUP -->
+  <section id="setup" class="card hidden">
+    <h2>🔑 <span data-i="setupH">Conectar el panel</span></h2>
+    <p class="sub" data-i="setupP">Esto se hace una sola vez en este teléfono o computadora.</p>
+    <label><span data-i="keyL">Llave de acceso</span>
+      <input type="password" id="tokenIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+    </label>
+    <button class="btn block" id="connectBtn" data-i="connect">Conectar</button>
+    <details style="margin-top:16px">
+      <summary data-i="howH">¿Cómo consigo la llave? (para quien administra el sitio)</summary>
+      <ol class="steps">
+        <li data-i="h1">En GitHub (cuenta expoflife): Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+        <li data-i="h2">Repository access: “Only select repositories” → anasalfajores.</li>
+        <li data-i="h3">Permissions → Repository → Contents: “Read and write”.</li>
+        <li data-i="h4">Genera la llave, cópiala y pégala aquí.</li>
+      </ol>
+    </details>
+  </section>
+
+  <div id="loading" class="loading hidden" data-i="loading">Cargando…</div>
+
+  <!-- EDITOR -->
+  <div id="editor" class="hidden">
+    <section class="card">
+      <h2>💲 <span data-i="pricesH">Precios</span></h2>
+      <p class="sub" data-i="pricesP">Lo que escribas aquí aparece en el sitio. El nombre en inglés es opcional.</p>
+      <div id="items"></div>
+      <button class="btn alt block" id="addBtn">＋ <span data-i="add">Agregar producto</span></button>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section class="card">
+      <h2>📣 <span data-i="banH">Anuncio arriba del sitio</span></h2>
+      <p class="sub" data-i="banP">Un mensaje corto en la franja de arriba. Apágalo cuando no lo necesites.</p>
+      <label class="sw"><span data-i="banOn">Mostrar anuncio</span><input type="checkbox" id="banOn"><i></i></label>
+      <div id="banFields">
+        <label><span data-i="banEs">Mensaje en español</span><textarea id="banEs" rows="2"></textarea></label>
+        <label><span data-i="banEn">Mensaje en inglés</span> <span class="opt" data-i="optional">(opcional)</span><textarea id="banEn" rows="2"></textarea></label>
+      </div>
+    </section>
+
+    <div class="links">
+      <a href="./" target="_blank" data-i="viewSite">Ver el sitio ↗</a>
+      <button id="reloadBtn" data-i="reload">Volver a cargar</button>
+      <button id="logoutBtn" data-i="logout">Desconectar este aparato</button>
+    </div>
+  </div>
+</main>
+
+<div class="bar hidden" id="bar"><div class="in">
+  <div class="status" id="status"></div>
+  <button class="btn" id="saveBtn"><span data-i="save">Guardar y publicar</span></button>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const REPO = "expoflife/anasalfajores";
+const PATH = "data/menu.json";
+const BRANCH = "main";
+const API = `https://api.github.com/repos/${REPO}/contents/${PATH}`;
+
+const T = {
+  panel:{es:"Panel de Ana",en:"Ana's panel"},
+  setupH:{es:"Conectar el panel",en:"Connect the panel"},
+  setupP:{es:"Esto se hace una sola vez en este teléfono o computadora.",en:"You only do this once on this phone or computer."},
+  keyL:{es:"Llave de acceso",en:"Access key"}, connect:{es:"Conectar",en:"Connect"},
+  howH:{es:"¿Cómo consigo la llave? (para quien administra el sitio)",en:"How do I get the key? (for whoever manages the site)"},
+  h1:{es:"En GitHub (cuenta expoflife): Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.",en:"On GitHub (expoflife account): Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token."},
+  h2:{es:"Repository access: “Only select repositories” → anasalfajores.",en:"Repository access: “Only select repositories” → anasalfajores."},
+  h3:{es:"Permissions → Repository → Contents: “Read and write”.",en:"Permissions → Repository → Contents: “Read and write”."},
+  h4:{es:"Genera la llave, cópiala y pégala aquí.",en:"Generate it, copy it, and paste it here."},
+  loading:{es:"Cargando…",en:"Loading…"},
+  pricesH:{es:"Precios",en:"Prices"},
+  pricesP:{es:"Lo que escribas aquí aparece en el sitio. El nombre en inglés es opcional.",en:"What you enter here shows on the site. The English name is optional."},
+  add:{es:"Agregar producto",en:"Add item"},
+  nameEs:{es:"Producto",en:"Item (Spanish)"}, nameEn:{es:"En inglés",en:"In English"}, price:{es:"Precio",en:"Price"},
+  more:{es:"Más opciones",en:"More options"}, note:{es:"Nota (ej.: “con caja de regalo”)",en:"Note (e.g. “in a gift box”)"},
+  noteEn:{es:"Nota en inglés",en:"Note in English"},
+  soldOut:{es:"Agotado por ahora",en:"Sold out for now"}, hide:{es:"Esconder del sitio",en:"Hide from site"},
+  empty:{es:"Todavía no hay precios. El sitio dice “Pregúntale a Ana por los precios”.",en:"No prices yet. The site says “Ask Ana about prices.”"},
+  optional:{es:"(opcional)",en:"(optional)"},
+  banH:{es:"Anuncio arriba del sitio",en:"Announcement at the top"},
+  banP:{es:"Un mensaje corto en la franja de arriba. Apágalo cuando no lo necesites.",en:"A short message in the top strip. Turn it off when you don't need it."},
+  banOn:{es:"Mostrar anuncio",en:"Show announcement"}, banEs:{es:"Mensaje en español",en:"Message in Spanish"}, banEn:{es:"Mensaje en inglés",en:"Message in English"},
+  viewSite:{es:"Ver el sitio ↗",en:"View site ↗"}, reload:{es:"Volver a cargar",en:"Reload"}, logout:{es:"Desconectar este aparato",en:"Disconnect this device"},
+  save:{es:"Guardar y publicar",en:"Save & publish"},
+  saved:{es:"Todo guardado",en:"All saved"}, dirty:{es:"Cambios sin guardar",en:"Unsaved changes"},
+  last:{es:"Última vez",en:"Last saved"},
+  ok:{es:"¡Listo! Ya está en el sitio 🎉",en:"Done! It's live on the site 🎉"},
+  badKey:{es:"La llave no funcionó. Revísala e intenta otra vez.",en:"That key didn't work. Check it and try again."},
+  conflict:{es:"Alguien más cambió los precios. Recargué la versión nueva — revisa y guarda otra vez.",en:"Someone else changed the prices. I reloaded the latest — check it and save again."},
+  netErr:{es:"No se pudo guardar. Revisa tu internet e intenta otra vez.",en:"Couldn't save. Check your connection and try again."},
+  confirmDel:{es:"¿Borrar este producto?",en:"Delete this item?"},
+  confirmOut:{es:"¿Desconectar este aparato? Necesitarás la llave otra vez.",en:"Disconnect this device? You'll need the key again."},
+  leave:{es:"Tienes cambios sin guardar.",en:"You have unsaved changes."},
+  chips:{es:["1 docena","Media docena","Caja de regalo","Alfajor individual"],en:["1 dozen","Half dozen","Gift box","Single alfajor"]}
+};
+const CHIP_PAIRS=[["1 docena","1 dozen"],["Media docena","Half dozen"],["Caja de regalo","Gift box"],["Alfajor individual","Single alfajor"]];
+
+let lang = (()=>{try{return localStorage.getItem('adminLang')}catch(e){}})() || 'es';
+let token = (()=>{try{return localStorage.getItem('anaKey')}catch(e){}})() || '';
+let menu = null, sha = null, dirty = false;
+const $ = id => document.getElementById(id);
+
+/* ---------- helpers ---------- */
+const t = k => (T[k]||{})[lang] || k;
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>{ if(T[el.dataset.i]) el.textContent=t(el.dataset.i) });
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.set===lang));
+  if(menu){ renderItems(); renderChips(); updateBar(); }
+}
+function toast(msg,err){ const el=$('toast'); el.textContent=msg; el.classList.toggle('err',!!err); el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),err?5000:3000); }
+const b64decode = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const b64encode = s => { const bytes=new TextEncoder().encode(s); let bin=''; bytes.forEach(b=>bin+=String.fromCharCode(b)); return btoa(bin); };
+const gh = (url,opts={}) => fetch(url,{...opts,cache:'no-store',headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.headers||{})}});
+function show(which){ ['setup','loading','editor'].forEach(id=>$(id).classList.toggle('hidden',id!==which)); $('bar').classList.toggle('hidden',which!=='editor'); }
+function setDirty(v=true){ dirty=v; updateBar(); }
+function updateBar(){
+  const bar=$('bar'); bar.classList.toggle('dirty',dirty);
+  let s = `<b>${dirty?t('dirty'):t('saved')}</b>`;
+  if(menu && menu.updated && !dirty){ const d=new Date(menu.updated); s+=`<br>${t('last')}: ${d.toLocaleString(lang==='es'?'es-US':'en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}`; }
+  $('status').innerHTML=s;
+}
+const normPrice = v => { v=String(v||'').trim().replace(/^\$\s*/,''); return v ? '$'+v : ''; };
+
+/* ---------- load ---------- */
+async function load(){
+  show('loading');
+  try{
+    const r = await gh(`${API}?ref=${BRANCH}`);
+    if(r.status===401||r.status===403){ throw 'auth'; }
+    if(r.status===404){ menu={banner:{on:false,es:'',en:''},items:[],updated:''}; sha=null; }
+    else if(!r.ok) throw 'net';
+    else { const j=await r.json(); sha=j.sha; menu=JSON.parse(b64decode(j.content)); }
+    menu.banner = menu.banner || {on:false,es:'',en:''};
+    menu.items = menu.items || [];
+    fillBanner(); renderItems(); renderChips(); setDirty(false); show('editor');
+    return true;
+  }catch(e){
+    if(e==='auth'){ show('setup'); toast(t('badKey'),true); }
+    else { show('editor'); toast(t('netErr'),true); }
+    return false;
+  }
+}
+
+/* ---------- banner ---------- */
+function fillBanner(){
+  $('banOn').checked=!!menu.banner.on; $('banEs').value=menu.banner.es||''; $('banEn').value=menu.banner.en||'';
+  $('banFields').style.opacity=menu.banner.on?1:.5;
+}
+$('banOn').onchange=e=>{menu.banner.on=e.target.checked; $('banFields').style.opacity=e.target.checked?1:.5; setDirty();};
+$('banEs').oninput=e=>{menu.banner.es=e.target.value; setDirty();};
+$('banEn').oninput=e=>{menu.banner.en=e.target.value; setDirty();};
+
+/* ---------- items ---------- */
+function renderItems(){
+  const box=$('items');
+  if(!menu.items.length){ box.innerHTML=`<div class="empty">${t('empty')}</div>`; return; }
+  box.innerHTML='';
+  menu.items.forEach((it,i)=>{
+    const d=document.createElement('div'); d.className='item'+(it.soldOut?' out':'');
+    d.innerHTML=`<span class="num">${i+1}</span>
+      <div class="top">
+        <label>${t('nameEs')}<input type="text" data-f="es"></label>
+        <label>${t('price')}<div class="price-in"><input type="text" inputmode="decimal" data-f="price"></div></label>
+      </div>
+      <label>${t('nameEn')} <span class="opt">${t('optional')}</span><input type="text" data-f="en"></label>
+      <label class="sw red"><span>${t('soldOut')}</span><input type="checkbox" data-f="soldOut"><i></i></label>
+      <details${(it.note||it.noteEn||it.hidden)?' open':''}><summary>${t('more')}</summary>
+        <label>${t('note')} <span class="opt">${t('optional')}</span><input type="text" data-f="note"></label>
+        <label>${t('noteEn')} <span class="opt">${t('optional')}</span><input type="text" data-f="noteEn"></label>
+        <label class="sw"><span>${t('hide')}</span><input type="checkbox" data-f="hidden"><i></i></label>
+      </details>
+      <div class="tools">
+        <button type="button" data-a="up" aria-label="up">↑</button>
+        <button type="button" data-a="down" aria-label="down">↓</button>
+        <button type="button" class="del" data-a="del" aria-label="delete">🗑</button>
+      </div>`;
+    d.querySelectorAll('[data-f]').forEach(inp=>{
+      const f=inp.dataset.f;
+      if(inp.type==='checkbox'){ inp.checked=!!it[f]; inp.onchange=()=>{it[f]=inp.checked; if(f==='soldOut') d.classList.toggle('out',inp.checked); setDirty();}; }
+      else { inp.value = f==='price' ? String(it.price||'').replace(/^\$/,'') : (it[f]||''); inp.oninput=()=>{ it[f]= f==='price'?normPrice(inp.value):inp.value; setDirty(); }; }
+    });
+    d.querySelector('[data-a=up]').onclick=()=>{ if(i>0){ [menu.items[i-1],menu.items[i]]=[menu.items[i],menu.items[i-1]]; renderItems(); setDirty(); } };
+    d.querySelector('[data-a=down]').onclick=()=>{ if(i<menu.items.length-1){ [menu.items[i+1],menu.items[i]]=[menu.items[i],menu.items[i+1]]; renderItems(); setDirty(); } };
+    d.querySelector('[data-a=del]').onclick=()=>{ if(confirm(t('confirmDel'))){ menu.items.splice(i,1); renderItems(); renderChips(); setDirty(); } };
+    box.appendChild(d);
+  });
+}
+function addItem(es='',en=''){
+  menu.items.push({es,en,price:'',note:'',noteEn:'',soldOut:false,hidden:false});
+  renderItems(); renderChips(); setDirty();
+  const all=$('items').querySelectorAll('.item'); const last=all[all.length-1];
+  last.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>last.querySelector(es?'[data-f=price]':'[data-f=es]').focus(),350);
+}
+function renderChips(){
+  const have=new Set(menu.items.map(i=>(i.es||'').toLowerCase()));
+  $('chips').innerHTML='';
+  CHIP_PAIRS.forEach(([es,en])=>{ if(have.has(es.toLowerCase())) return;
+    const c=document.createElement('button'); c.className='chip'; c.type='button'; c.textContent='＋ '+(lang==='es'?es:en);
+    c.onclick=()=>addItem(es,en); $('chips').appendChild(c); });
+}
+$('addBtn').onclick=()=>addItem();
+
+/* ---------- save ---------- */
+$('saveBtn').onclick=async()=>{
+  const btn=$('saveBtn'); btn.disabled=true; const label=btn.innerHTML; btn.innerHTML='<span class="spinner"></span>';
+  menu.items=menu.items.filter(i=>(i.es||i.en||i.price));
+  menu.updated=new Date().toISOString();
+  const body={message:`Update prices (${new Date().toLocaleDateString('en-US')})`,content:b64encode(JSON.stringify(menu,null,2)+'\n'),branch:BRANCH};
+  if(sha) body.sha=sha;
+  try{
+    const r=await gh(API,{method:'PUT',body:JSON.stringify(body),headers:{'Content-Type':'application/json'}});
+    if(r.status===409||r.status===422){ await load(); toast(t('conflict'),true); }
+    else if(r.status===401||r.status===403){ show('setup'); toast(t('badKey'),true); }
+    else if(!r.ok) throw 0;
+    else { const j=await r.json(); sha=j.content.sha; renderItems(); setDirty(false); toast(t('ok')); }
+  }catch(e){ toast(t('netErr'),true); }
+  btn.disabled=false; btn.innerHTML=label; applyLang();
+};
+
+/* ---------- setup / misc ---------- */
+$('connectBtn').onclick=async()=>{
+  token=$('tokenIn').value.trim(); if(!token) return;
+  if(await load()){ try{localStorage.setItem('anaKey',token)}catch(e){} $('tokenIn').value=''; }
+};
+$('tokenIn').onkeydown=e=>{ if(e.key==='Enter') $('connectBtn').click(); };
+$('logoutBtn').onclick=()=>{ if(confirm(t('confirmOut'))){ try{localStorage.removeItem('anaKey')}catch(e){} token=''; menu=null; dirty=false; show('setup'); } };
+$('reloadBtn').onclick=()=>{ if(!dirty||confirm(t('leave'))) load(); };
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{ lang=b.dataset.set; try{localStorage.setItem('adminLang',lang)}catch(e){} applyLang(); });
+addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+
+applyLang();
+if(token) load(); else show('setup');
+</script>
+</body>
+</html>

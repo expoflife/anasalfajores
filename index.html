@@ -115,6 +115,9 @@ nav{position:sticky;top:0;z-index:50;background:rgba(253,247,238,.92);backdrop-f
 .prices{background:var(--cream);border-radius:14px;padding:18px 20px;border:1px solid var(--sand)}
 .prices .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--sand);font-weight:600}
 .prices .row:last-child{border:0}
+.prices .row small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.prices .row.out{opacity:.5}.prices .row.out em{text-decoration:line-through}
+.prices .row .so{font-family:'Josefin Sans';font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:var(--burgundy);color:#fff;padding:2px 8px;border-radius:99px;margin-left:6px;text-decoration:none;vertical-align:middle}
 .prices .row em{font-style:normal;color:var(--burgundy);font-family:Fraunces}
 .prices p{color:var(--muted);font-size:.95rem}
 form{background:#fff;border-radius:22px;padding:28px;box-shadow:0 30px 60px -25px rgba(74,36,22,.4);border-top:10px solid transparent;border-image:var(--weave) 10 0 0 0 / 10px 0 0 0 stretch;position:relative}
@@ -284,14 +287,12 @@ footer small{display:block;opacity:.6;font-size:.8rem;margin-top:10px}
 
 <script>
 /* ===== EDIT THESE ===== */
+// Prices and the top banner are managed from admin.html (Ana's panel),
+// which saves them to data/menu.json. This is only the fallback.
 const CONFIG = {
   phone: "650-274-2191",
-  // Banner at the top. Set to "" in both languages to hide it.
-  banner: { es: "🎄 <b>¡Ya estamos tomando pedidos para las fiestas!</b> Pide con anticipación.",
-            en: "🎄 <b>Now taking holiday orders!</b> Order ahead." },
-  // Prices — leave empty to show "ask Ana for prices".
-  // Example: [{ es:"1 docena", en:"1 dozen", price:"$__" }, { es:"Caja de regalo (6)", en:"Gift box (6)", price:"$__" }]
-  prices: []
+  repo: "expoflife/anasalfajores",
+  menu: { banner:{ on:false, es:"", en:"" }, items:[] }
 };
 /* ====================== */
 
@@ -326,6 +327,8 @@ const T = {
   s1:{es:"Escríbele o llama a Ana",en:"Text or call Ana"}, s1d:{es:"Al {phone} — o usa el formulario.",en:"At {phone} — or use the form."},
   s2:{es:"Dinos cuántos y para cuándo",en:"Tell her how many and when"}, s2d:{es:"Pide con anticipación para eventos grandes.",en:"Order ahead for big events."},
   s3:{es:"Coordina la entrega",en:"Arrange pickup"}, s3d:{es:"Ana te confirmará el precio y los detalles.",en:"Ana will confirm pricing and the details."},
+  pricesMore:{es:"💬 ¿Pedido grande o para un evento? Escríbele a Ana.",en:"💬 Big order or event? Text Ana."},
+  soldOut:{es:"Agotado",en:"Sold out"},
   pricesNone:{es:"💬 Pregúntale a Ana por los precios actuales y pedidos grandes.",en:"💬 Ask Ana about current prices and large orders."},
   formH:{es:"Pedir por mensaje de texto",en:"Order by text"},
   formP:{es:"Llena esto y se abrirá un mensaje listo para enviar a Ana.",en:"Fill this out and a text to Ana opens, ready to send."},
@@ -361,16 +364,32 @@ function render(){
   document.querySelectorAll('.phone-text').forEach(el=>el.textContent=CONFIG.phone);
   document.querySelectorAll('.tel-link').forEach(a=>a.href=`tel:${intl}`);
   document.querySelectorAll('.sms-link').forEach(a=>a.href=smsHref(T.msgDefault[lang]));
-  const ban=document.getElementById('banner'); const bt=CONFIG.banner[lang]; ban.innerHTML=bt; ban.style.display=bt?'':'none';
+  const M=CONFIG.menu, ban=document.getElementById('banner');
+  const bt=M.banner&&M.banner.on ? (M.banner[lang]||M.banner.es||M.banner.en||'') : '';
+  ban.textContent=bt; ban.style.display=bt?'':'none';
   const sel=document.getElementById('occSel'), cur=sel.selectedIndex;
   sel.innerHTML=T.occs[lang].map(o=>`<option>${o}</option>`).join(''); if(cur>=0) sel.selectedIndex=cur;
   const pr=document.getElementById('prices');
-  pr.innerHTML = CONFIG.prices.length
-    ? CONFIG.prices.map(p=>`<div class="row"><span>${p[lang]}</span><em>${p.price}</em></div>`).join('')
+  const items=(M.items||[]).filter(p=>(p.es||p.en)&&!p.hidden);
+  pr.innerHTML = items.length
+    ? items.map(p=>{const name=esc(p[lang]||p.es||p.en), note=esc(lang==='en'?(p.noteEn||p.note||''):(p.note||p.noteEn||''));
+        return `<div class="row${p.soldOut?' out':''}"><span>${name}${p.soldOut?`<span class="so">${T.soldOut[lang]}</span>`:''}${note?`<small>${note}</small>`:''}</span><em>${esc(p.price||'')}</em></div>`}).join('')
+      + `<p style="margin-top:10px">${T.pricesMore[lang]}</p>`
     : `<p>${T.pricesNone[lang]}</p>`;
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.set;try{localStorage.setItem('lang',lang)}catch(e){};render()});
 render();
+// Load live prices: GitHub API first (instant after Ana saves), then the site copy.
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+(async()=>{
+  const tries=[`https://api.github.com/repos/${CONFIG.repo}/contents/data/menu.json?ref=main`, `data/menu.json?t=${Date.now()}`];
+  for(const u of tries){
+    try{
+      const r=await fetch(u,u.includes('api.github')?{headers:{Accept:'application/vnd.github.raw+json'},cache:'no-store'}:{cache:'no-store'});
+      if(!r.ok) continue; CONFIG.menu=await r.json(); render(); return;
+    }catch(e){}
+  }
+})();
 document.getElementById('yr').textContent=new Date().getFullYear();
 
 // qty stepper
