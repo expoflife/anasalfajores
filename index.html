@@ -153,6 +153,7 @@ footer small{display:block;opacity:.6;font-size:.8rem;margin-top:10px}
   .ctas{justify-content:center}
   .inside-grid .cookie-photo{order:-1}
   .occ-grid{grid-template-columns:1fr 1fr}
+  .occ-grid .occ:last-child:nth-child(odd){grid-column:1/-1}
   .nav-call{display:none}
   .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
     background:rgba(46,22,13,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .3s}
@@ -208,10 +209,9 @@ footer small{display:block;opacity:.6;font-size:.8rem;margin-top:10px}
         <li><div class="dot" style="background:#fbf3e6">☁️</div><div><b data-i="l1">Azúcar en polvo</b><span data-i="l1d">Espolvoreada encima, como debe ser.</span></div></li>
         <li><div class="dot" style="background:#f4e2c6">🍪</div><div><b data-i="l2">Galleta de mantequilla</b><span data-i="l2d">Suave y delicada — se deshace en la boca.</span></div></li>
         <li><div class="dot" style="background:#e3b07d">🍯</div><div><b data-i="l3">Manjar blanco</b><span data-i="l3d">Dulce de leche cremoso, el corazón de cada alfajor.</span></div></li>
-        <li><div class="dot" style="background:#fff">🥥</div><div><b data-i="l4">Coco rallado</b><span data-i="l4d">En el borde, para un toque extra.</span></div></li>
       </ul>
     </div>
-    <div class="cookie-photo reveal"><img src="assets/cookies.jpg" alt="Alfajores filled with manjar blanco and rolled in coconut" loading="lazy"></div>
+    <div class="cookie-photo reveal"><img src="assets/cookies.jpg" alt="Alfajores filled with manjar blanco" loading="lazy"></div>
   </div>
 </section>
 
@@ -232,8 +232,7 @@ footer small{display:block;opacity:.6;font-size:.8rem;margin-top:10px}
       <div class="occ reveal"><div class="e">🎄</div><b data-i="o1">Fiestas navideñas</b><span data-i="o1d">Para la mesa o para regalar.</span></div>
       <div class="occ reveal"><div class="e">🎂</div><b data-i="o2">Cumpleaños</b><span data-i="o2d">Un postre que todos disfrutan.</span></div>
       <div class="occ reveal"><div class="e">🎁</div><b data-i="o3">Regalos</b><span data-i="o3d">Para amigos, maestros y vecinos.</span></div>
-      <div class="occ reveal"><div class="e">💍</div><b data-i="o4">Bodas y baby showers</b><span data-i="o4d">Un detalle dulce para tus invitados.</span></div>
-      <div class="occ reveal"><div class="e">🤝</div><b data-i="o5">Eventos comunitarios</b><span data-i="o5d">Reuniones, ventas y celebraciones.</span></div>
+      <div class="occ reveal"><div class="e">🤝</div><b data-i="o5">Pequeños eventos comunitarios</b><span data-i="o5d">Reuniones y celebraciones pequeñas.</span></div>
       <div class="occ reveal"><div class="e">☕</div><b data-i="o6">Con un cafecito</b><span data-i="o6d">Porque cualquier día es buen día.</span></div>
     </div>
   </div>
@@ -246,7 +245,7 @@ footer small{display:block;opacity:.6;font-size:.8rem;margin-top:10px}
       <h2 data-i="orderH">Haz tu pedido</h2>
       <ol class="steps">
         <li><div><b data-i="s1">Escríbele o llama a Ana</b><span data-i="s1d">Al <span class="phone-text"></span> — o usa el formulario.</span></div></li>
-        <li><div><b data-i="s2">Dinos cuántos y para cuándo</b><span data-i="s2d">Pide con anticipación para eventos grandes.</span></div></li>
+        <li><div><b data-i="s2">Dinos cuántos y para cuándo</b><span data-i="s2d">Por favor, pide con anticipación.</span></div></li>
         <li><div><b data-i="s3">Coordina la entrega</b><span data-i="s3d">Ana te confirmará el precio y los detalles.</span></div></li>
       </ol>
       <div class="prices" id="prices"></div>
@@ -312,7 +311,6 @@ const T = {
   l1:{es:"Azúcar en polvo",en:"Powdered sugar"}, l1d:{es:"Espolvoreada encima, como debe ser.",en:"Dusted on top, the way it should be."},
   l2:{es:"Galleta de mantequilla",en:"Butter shortbread"}, l2d:{es:"Suave y delicada — se deshace en la boca.",en:"Soft and delicate — it melts in your mouth."},
   l3:{es:"Manjar blanco",en:"Manjar blanco"}, l3d:{es:"Dulce de leche cremoso, el corazón de cada alfajor.",en:"Creamy Peruvian dulce de leche — the heart of every alfajor."},
-  l4:{es:"Coco rallado",en:"Shredded coconut"}, l4d:{es:"En el borde, para un toque extra.",en:"Rolled around the edge for an extra touch."},
   storyTag:{es:"Receta familiar peruana",en:"Peruvian family recipe"},
   storyQ:{es:"“Hechos con tradición, sabor que une.”",en:"“Made with tradition, flavor that brings us together.”"},
   storyP1:{es:"Los alfajores de Ana vienen de una receta familiar peruana, hecha con las mismas manos y el mismo cariño de siempre.",
@@ -323,16 +321,15 @@ const T = {
   o1:{es:"Fiestas navideñas",en:"The holidays"}, o1d:{es:"Para la mesa o para regalar.",en:"For the table or for gifting."},
   o2:{es:"Cumpleaños",en:"Birthdays"}, o2d:{es:"Un postre que todos disfrutan.",en:"A dessert everyone loves."},
   o3:{es:"Regalos",en:"Gifts"}, o3d:{es:"Para amigos, maestros y vecinos.",en:"For friends, teachers, and neighbors."},
-  o4:{es:"Bodas y baby showers",en:"Weddings & baby showers"}, o4d:{es:"Un detalle dulce para tus invitados.",en:"A sweet favor for your guests."},
-  o5:{es:"Eventos comunitarios",en:"Community events"}, o5d:{es:"Reuniones, ventas y celebraciones.",en:"Gatherings, fundraisers, and celebrations."},
+  o5:{es:"Pequeños eventos comunitarios",en:"Small community events"}, o5d:{es:"Reuniones y celebraciones pequeñas.",en:"Small gatherings and celebrations."},
   o6:{es:"Con un cafecito",en:"With a cup of coffee"}, o6d:{es:"Porque cualquier día es buen día.",en:"Because any day is a good day."},
   orderTag:{es:"Cómo pedir",en:"How to order"}, orderH:{es:"Haz tu pedido",en:"Place an order"},
   s1:{es:"Escríbele o llama a Ana",en:"Text or call Ana"}, s1d:{es:"Al {phone} — o usa el formulario.",en:"At {phone} — or use the form."},
-  s2:{es:"Dinos cuántos y para cuándo",en:"Tell her how many and when"}, s2d:{es:"Pide con anticipación para eventos grandes.",en:"Order ahead for big events."},
+  s2:{es:"Dinos cuántos y para cuándo",en:"Tell her how many and when"}, s2d:{es:"Por favor, pide con anticipación.",en:"Please order ahead."},
   s3:{es:"Coordina la entrega",en:"Arrange pickup"}, s3d:{es:"Ana te confirmará el precio y los detalles.",en:"Ana will confirm pricing and the details."},
-  pricesMore:{es:"💬 ¿Pedido grande o para un evento? Escríbele a Ana.",en:"💬 Big order or event? Text Ana."},
+  pricesMore:{es:"💬 ¿Preguntas? Escríbele a Ana.",en:"💬 Questions? Text Ana."},
   soldOut:{es:"Agotado",en:"Sold out"},
-  pricesNone:{es:"💬 Pregúntale a Ana por los precios actuales y pedidos grandes.",en:"💬 Ask Ana about current prices and large orders."},
+  pricesNone:{es:"💬 Pregúntale a Ana por los precios actuales.",en:"💬 Ask Ana about current prices."},
   formH:{es:"Pedir por mensaje de texto",en:"Order by text"},
   formP:{es:"Llena esto y se abrirá un mensaje listo para enviar a Ana.",en:"Fill this out and a text to Ana opens, ready to send."},
   fName:{es:"Tu nombre",en:"Your name"}, fQty:{es:"Cantidad",en:"How many"}, fDate:{es:"¿Para cuándo?",en:"Needed by"},
@@ -342,8 +339,8 @@ const T = {
   fNote:{es:"Se abrirá tu app de mensajes. ¡No se envía nada hasta que tú lo envíes!",en:"Opens your messages app. Nothing sends until you hit send!"},
   qr:{es:"Escanea para compartir",en:"Scan to share"},
   footTag:{es:"Receta familiar peruana",en:"Peruvian family recipe"},
-  occs:{es:["Fiestas navideñas","Cumpleaños","Regalo","Boda / baby shower","Evento comunitario","Otro"],
-        en:["Holidays","Birthday","Gift","Wedding / baby shower","Community event","Other"]},
+  occs:{es:["Fiestas navideñas","Cumpleaños","Regalo","Pequeño evento comunitario","Otro"],
+        en:["Holidays","Birthday","Gift","Small community event","Other"]},
   msgHi:{es:"¡Hola Ana! Quisiera pedir alfajores.",en:"Hi Ana! I'd like to order alfajores."},
   msgDefault:{es:"¡Hola Ana! Quisiera pedir alfajores 🙂",en:"Hi Ana! I'd like to order some alfajores 🙂"},
   mName:{es:"Nombre",en:"Name"}, mQty:{es:"Cantidad",en:"Quantity"}, mDate:{es:"Para",en:"Needed by"}, mOcc:{es:"Ocasión",en:"Occasion"}, mNotes:{es:"Notas",en:"Notes"}
